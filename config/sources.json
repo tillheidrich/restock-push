@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {
+      "id": "example-shop-console",
+      "merchant": "Example Shop",
+      "model": "Game Console Digital Edition",
+      "condition": "new",
+      "adapter": "jsonld",
+      "url": "https://shop.example/product/game-console-digital-1234567.html",
+      "buyUrl": "https://shop.example/product/game-console-digital-1234567.html",
+      "include": ["console"],
+      "exclude": ["\\bpro\\b", "controller(?!.*bundle)", "cover|stand|headset|skin\\b"],
+      "sellerPattern": "example shop",
+      "shippingEur": 0,
+      "intervalSec": 30,
+      "enabled": false,
+      "note": "Example only. Check the shop's terms and robots.txt before enabling a source."
+    }
+  ],
+  "relay": {
+    "include": ["console"],
+    "exclude": ["\\bpro\\b", "controller(?!.*bundle)"],
+    "restockPattern": "back in stock|available now|wieder verfügbar|jetzt verfügbar",
+    "soldOutPattern": "sold out|ausverkauft",
+    "shopPattern": "Shop:\\s*([A-Za-z0-9 ._-]+)",
+    "refurbishedPattern": "refurb|renewed|generalüberholt",
+    "allowedShopTlds": ["de"],
+    "shopNames": { "exampleshop": "Example Shop" },
+    "shortlinkPattern": "^https://short\\.example/[A-Za-z0-9_-]{3,32}$",
+    "linkRules": [
+      { "match": "^https://tracker\\.example/p/exampleshop/de/(\\d{5,9})/?$", "url": "https://shop.example/product/-$1.html" }
+    ],
+    "allowedLinkHosts": ["shop.example"]
+  }
+}
